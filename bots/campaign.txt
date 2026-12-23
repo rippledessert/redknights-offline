@@ -1,0 +1,10 @@
+speed 1
+wait 12
+click StartGameTask.OnClickStart
+scene scLobby
+wait 3
+speed 8
+server ap 900
+state
+campaign 22
+state

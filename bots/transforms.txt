@@ -1,0 +1,75 @@
+speed 1
+wait 12
+click StartGameTask.OnClickStart
+scene scLobby
+wait 3
+speed 8
+server ap 900
+# hero transforms
+click Lobby.OnClickHero
+wait 2
+tap 1085 117
+wait 1
+tap 830 280
+wait 1
+click PopupTransformDetail.OnClickLearn
+wait 3
+shot transform bought
+click PopupTransformDetail.OnClickUse
+wait 2
+shot transform used
+click PopupTransformDetail.OnClickTabUpgrade
+wait 2
+shot transform upgrade
+click PopupTransformDetail.OnClickStrengthen
+wait 3
+shot transform upgraded
+escape
+click UIHeader.OnClickHome
+scene scLobby
+wait 2
+shot lobby transform
+# sweep
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+scene scStage
+wait 1
+click RenewalSubStage.OnClick
+wait 1
+click PopupStageInfo.OnClickPrevStage
+wait 1
+click PopupStageInfo.OnClickSweep 1
+wait 2
+shot sweep
+click PopupSweepResult.OnClickOK
+escape
+wait 1
+try UIHeader.OnClickHome
+scene scLobby
+# exploration
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 2
+tap 222 640
+scene scInvestLobby
+wait 2
+click InvestPageSearch.OnClickDo
+click PopupDeck.OnClickAutoDeck
+click PopupDeck.OnClickSearch
+wait 3
+server clock 3700
+click UIHeader.OnClickHome
+scene scLobby
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 2
+tap 222 640
+scene scInvestLobby
+wait 2
+tap 130 541
+wait 1
+shot exploration finished
+click InvestPageSearch.OnClickDone
+wait 1
+shot exploration rewards
+state

@@ -1,0 +1,10 @@
+UnityPy==1.25.4
+py7zr==1.1.4
+androguard==4.1.4
+cryptography>=43
+# Only for the Mac version
+lz4>=4.4
+etcpak==0.9.15
+texture2ddecoder==1.0.6
+Pillow>=10
+ziglang==0.17.1

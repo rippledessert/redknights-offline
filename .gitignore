@@ -1,0 +1,38 @@
+# Everything taken from the game or built from it stays on your computer
+/work/
+/dist/
+/signing/
+*.apk
+*.app/
+*.dll
+*.dex
+*.bundle
+*.pck
+*.bnk
+*.wem
+*.ogg
+*.ogv
+*.mp4
+*.7z
+data.tsv
+sound.tsv
+*save*.json
+*.log
+
+# Keys
+*.pem
+*.jks
+*.keystore
+*.p12
+
+# Tools
+.venv/
+__pycache__/
+*.pyc
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+.DS_Store
+androguard.db

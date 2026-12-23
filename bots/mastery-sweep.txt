@@ -1,0 +1,102 @@
+speed 1
+wait 12
+click StartGameTask.OnClickStart
+scene scLobby
+wait 3
+speed 8
+server ap 900
+# mastery
+click LobbySideMenu.OnClickOffButton
+wait 2
+click Lobby.OnClickMastery
+wait 3
+click UIHeader.OnClickStar
+wait 1
+shot buy shard
+escape
+wait 1
+click StarSystem.OnClickToPhase1
+wait 2
+click StarSystem.OnClickMasteryLevelUp
+wait 1
+shot mastery up
+click UIHeader.OnClickBack
+wait 2
+try PopupMsgBox.OnClickOK
+wait 2
+click StarSystem.OnClickResetPoint
+wait 1
+shot reset question
+escape
+wait 1
+shot after reset
+click UIHeader.OnClickHome
+scene scLobby
+# hero transforms
+click Lobby.OnClickHero
+wait 2
+tap 1085 117
+wait 1
+shot transforms
+tap 760 260
+wait 1
+shot transform detail
+look
+try PopupTransformDetail.OnClickUse
+wait 1
+try PopupTransformDetail.OnClickTabUpgrade
+wait 1
+try PopupTransformDetail.OnClickStrengthen
+wait 1
+shot transform upgrade
+state
+escape
+click UIHeader.OnClickHome
+scene scLobby
+# sweep
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 1
+scene scStage
+wait 1
+click RenewalSubStage.OnClick
+wait 1
+shot stage info
+click PopupStageInfo.OnClickSweep
+wait 1
+shot sweep
+look
+try PopupSweepSelect.OnClickSweepNormal
+wait 2
+shot sweep result
+escape
+escape
+click UIHeader.OnClickHome
+scene scLobby
+# exploration
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 2
+tap 222 640
+scene scInvestLobby
+wait 2
+click InvestPageSearch.OnClickDo
+click PopupDeck.OnClickAutoDeck
+click PopupDeck.OnClickSearch
+wait 3
+server clock 3700
+click UIHeader.OnClickHome
+scene scLobby
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 2
+tap 222 640
+scene scInvestLobby
+wait 2
+tap 130 420
+wait 1
+shot exploration finished
+click InvestPageSearch.OnClickDone
+wait 1
+shot exploration rewards
+state

@@ -1,0 +1,17 @@
+<Project>
+  <!-- build.py passes RkTfm (the framework of the installed SDK), RkGame (folder with the DLLs of the phone client) and RkTables (data.tsv) -->
+  <PropertyGroup>
+    <RkTfm Condition="'$(RkTfm)' == ''">net8.0</RkTfm>
+    <RkWork>$(MSBuildThisFileDirectory)work/</RkWork>
+    <RkWork Condition="'$(RK_WORK)' != ''">$(RK_WORK)/</RkWork>
+    <RkGame Condition="'$(RkGame)' == ''">$(RkWork)apk/assets/bin/Data/Managed</RkGame>
+    <RkTables Condition="'$(RkTables)' == ''">$(RkWork)data.tsv</RkTables>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);CS0618;SYSLIB0014;CS8632;CS0414;CS1701;CS1702</NoWarn>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <BaseIntermediateOutputPath>$(RkWork)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

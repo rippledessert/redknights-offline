@@ -1,0 +1,102 @@
+speed 1
+wait 12
+click StartGameTask.OnClickStart
+scene scLobby
+wait 3
+speed 8
+state
+# raid to the end
+server raidhp 0.004
+server ap 900
+click Lobby.OnClickTeamPVP
+click ModeSelectSlot.OnClick
+click PopupDeck.OnClickAutoDeck
+click PopupDeck.OnClickBossRaid
+battle PopupResultBossRaid.OnClickExit
+scene scLobby
+click Lobby.OnClickTeamPVP
+click ModeSelectSlot.OnClick
+click PopupDeck.OnClickAutoDeck
+click PopupDeck.OnClickBossRaid
+battle PopupResultBossRaid.OnClickExit
+scene scLobby
+click Lobby.OnClickTeamPVP
+click ModeSelectSlot.OnClick
+click PopupDeck.OnClickAutoDeck
+click PopupDeck.OnClickBossRaid
+wait 6
+shot raid head killed
+battle PopupResultBossRaid.OnClickExit
+scene scLobby
+state
+# exploration
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 2
+tap 222 640
+scene scInvestLobby
+wait 2
+click InvestPageSearch.OnClickDo
+click PopupDeck.OnClickAutoDeck
+click PopupDeck.OnClickSearch
+wait 3
+server clock 3700
+click UIHeader.OnClickHome
+scene scLobby
+click Lobby.OnClickStart
+click ModeSelectSlot.OnClick
+wait 2
+tap 222 640
+scene scInvestLobby
+wait 2
+shot exploration finished
+try InvestPageSearch.OnClickDoneAll
+try InvestPageSearch.OnClickDone
+wait 1
+shot exploration rewards
+escape
+click UIHeader.OnClickHome
+scene scLobby
+# mastery
+try LobbySideMenu.OnClickOnButton
+wait 1
+click Lobby.OnClickMastery
+wait 3
+click UIHeader.OnClickStar
+wait 1
+shot buy shard
+escape
+wait 1
+click StarSystem.OnClickToPhase1
+wait 2
+click StarSystem.OnClickMasteryLevelUp
+click UIHeader.OnClickBack
+wait 2
+try PopupMsgBox.OnClickOK
+wait 2
+click StarSystem.OnClickResetPoint
+wait 1
+shot reset question
+escape
+wait 1
+shot after reset
+click UIHeader.OnClickHome
+scene scLobby
+# hero transforms
+click Lobby.OnClickHero
+wait 2
+tap 1085 117
+wait 1
+shot transforms
+tap 760 260
+wait 1
+shot transform detail
+look
+try PopupTransformDetail.OnClickUse
+wait 1
+try PopupTransformDetail.OnClickTabUpgrade
+wait 1
+try PopupTransformDetail.OnClickStrengthen
+wait 1
+shot transform upgrade
+state

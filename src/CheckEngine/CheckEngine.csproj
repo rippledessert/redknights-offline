@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(RkTfm)</TargetFramework>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- RkCecil: path of a local Mono.Cecil.dll for machines without NuGet -->
+    <PackageReference Include="Mono.Cecil" Version="0.11.1" Condition="'$(RkCecil)' == ''" />
+    <Reference Include="Mono.Cecil" Condition="'$(RkCecil)' != ''"><HintPath>$(RkCecil)</HintPath></Reference>
+  </ItemGroup>
+</Project>

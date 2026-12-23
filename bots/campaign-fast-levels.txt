@@ -1,0 +1,11 @@
+speed 1
+wait 12
+click StartGameTask.OnClickStart
+scene scLobby
+wait 3
+state
+speed 8
+server levels 1
+campaign 19
+state
+shot lobby

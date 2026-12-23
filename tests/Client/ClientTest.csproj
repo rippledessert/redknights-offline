@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Feeds the replies of the server to the response classes of the patched game -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(RkTfm)</TargetFramework>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Server/Json.cs;../../src/Server/Game.cs;../../src/Server/Growth.cs;../../src/Server/Modes.cs;../../src/Server/Extras.cs;../../src/Server/Raid.cs" />
+  </ItemGroup>
+</Project>

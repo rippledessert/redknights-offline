@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- RKOffline.dll runs inside the game, so it is compiled against the game's own Mono class library, not against .NET -->
+  <PropertyGroup>
+    <TargetFramework>$(RkTfm)</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>RKOffline</AssemblyName>
+    <Optimize>true</Optimize>
+    <NoStdLib>true</NoStdLib>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Overrides, not additions: the SDK's own constants (NET8_0 and so on) would be misleading here -->
+    <DefineConstants>$(RkDefine)</DefineConstants>
+    <RkUnity Condition="'$(RkUnity)' == ''">$(RkGame)/UnityEngine.dll</RkUnity>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <EmbeddedResource Include="$(RkTables)" LogicalName="data.tsv" />
+    <EmbeddedResource Include="en.tsv" LogicalName="en.tsv" />
+    <!-- Test builds only: a prepared save and a script for the autopilot -->
+    <EmbeddedResource Include="$(RkSave)" LogicalName="test.json" Condition="'$(RkSave)' != ''" />
+    <EmbeddedResource Include="$(RkBot)" LogicalName="bot.txt" Condition="'$(RkBot)' != ''" />
+    <Reference Include="mscorlib"><HintPath>$(RkGame)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(RkGame)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(RkGame)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ICSharpCode.SharpZipLib"><HintPath>$(RkGame)/ICSharpCode.SharpZipLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(RkUnity)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
